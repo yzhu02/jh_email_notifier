@@ -1,0 +1,6 @@
+（1）订单确认和修改消息触发：
+南北软件中“审核通过”即status从非70变成70时执行sql/generate_sale_order_event.sql所示的INSERT语句。
+（2）租船订舱消息触发：
+南北软件中当salshiporder表的status字段从非70变成70并且redflags2字段不为1时执行sql/generate_shipment_ready_event.sql所示的INSERT语句。
+（3）提单消息触发：
+南北软件中当salshiporder表的bolflags字段变成1时执行sql/generate_shipment_on_way_event.sql所示的INSERT语句。

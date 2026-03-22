@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Payment Questions?</title>
+</head>
+<body style="font-family: verdana,geneva,sans-serif; font-size: 10.5pt; color: #003333;">
+
+<table border="0" cellpadding="2" cellspacing="0" style="width: 700px; font-size: 10.5pt;">
+
+<tr>
+	<td style="width: 60%; text-align: left; vertical-align: top;">
+		<span style="color:#cc3300;font-size: 12pt; font-style:italic">
+		Payment Questions?
+		<p style="height:10px; margin-bottom:0; margin-top:0; padding:0">&nbsp;</p>
+		</span>
+	</td>
+	<td style="width: 10%; text-align: left; vertical-align: top;">
+	</td>
+	<td style="width: 30%; text-align: right; vertical-align: top;">
+		<span><img src="{{exmekLogoUrl}}" alt="Exmek Logo"></span>
+	</td>
+</tr>
+
+<tr>
+	<td colspan="3">
+		<p style="height:10px; margin-bottom:0; margin-top:0; padding:0">&nbsp;</p>
+		Up to today, our financial department has not shown any payment records of following open invoices.
+		If in the meantime, you already have paid the respective invoice, please disregard this and excuse the inconvenience.
+	</td>
+</tr>
+
+<tr>
+	<td colspan="3">
+		<p style="height:10px; margin-bottom:0; margin-top:0; padding:0">&nbsp;</p>
+		Shipment Details:<br />
+		<table border="1" bordercolor="#808080" cellpadding="2" cellspacing="0" style="width: 696px; font-family: verdana,geneva,sans-serif; font-size: 9pt; border-collapse:collapse;">
+			<thead>
+			<tr>
+				<!-- 0: bgcolor="#F0F8FF" -->
+				<!-- 1: bgcolor="#FFFFE0" -->
+				<th bgcolor="#FFFFE0" scope="col" style="width: 28%; text-align: left; vertical-align: top;">Invoice Number</th>
+				<th bgcolor="#FFFFE0" scope="col" style="width: 28%; text-align: left; vertical-align: top;">Inv. Date</th>
+				<th bgcolor="#FFFFE0" scope="col" style="width: 28%; text-align: left; vertical-align: top;">Amount</th>
+				<th bgcolor="#FFFFE0" scope="col" style="width: 16%; text-align: left; vertical-align: top;">&nbsp;</th>
+			</tr>
+			</thead>
+
+			<tbody>
+			{{#each shipOrderPayments}}
+			<tr>
+				{{!-- cellAltProp this @index 0 "bgcolor" "#F0F8FF" "#FFFFE0" --}}
+				{{!-- cellAltProp this @index 1 "bgcolor" "#F0F8FF" "#FFFFE0" --}}
+				<td style="width: 28%; text-align: left; vertical-align: top;">{{orderCode}}</td>
+				<td style="width: 28%; text-align: left; vertical-align: top;">{{invoiceDate}}</td>
+				<td style="width: 28%; text-align: left; vertical-align: top;">{{../currencyCode}} {{unpaidAmount}}</td>
+				<td style="width: 16%; text-align: left; vertical-align: top;">&nbsp;</td>
+			</tr>
+			{{/each}}
+			<tr>
+				<td colspan="2" style="text-align: right; vertical-align: bottom;">Total Overdue Amount: &nbsp;&nbsp;</td>
+				<td colspan="2" style="text-align: left; vertical-align: bottom;">{{currencyCode}} {{totalUnpaidAmount}}</td>
+			</tr>
+			</tbody>
+		</table>
+	</td>
+</tr>
+
+<tr>
+	<td colspan="3">
+		<hr />
+		<p style="height:10px; margin-bottom:0; margin-top:0; padding:0">&nbsp;</p>
+		<div>Questions on the above orders, delivery, payment etc? {{salesRepre.name}} (<a href="mailto:{{salesRepre.email}}">{{salesRepre.email}}</a>)</div>
+	</td>
+</tr>
+
+
+<tr>
+	<td colspan="3">
+	<!-- Relevant Products here -->
+	<p>&nbsp;</p>
+	</td>
+</tr>
+
+<tr>
+	<td colspan="3">
+	<p style="font-size: 7.5pt; color: #999999;">
+	PS: This is an automatic notification-only email from program, please don't respond to it. 
+	<br />
+	<br />
+	Wuxi Junhong Automation Technology Co.,Ltd.
+	<br />
+	Add:28-94 HuiBei Road, Photeelectric New Materials Science Park, Wuxi, 214000, China.
+	<br />
+	Visit us again at <a href="http://www.exmek.com">www.exmek.com</a>
+	<br />
+	</p>
+	</td>
+</tr>
+
+</table>
+
+</body>
+</html>

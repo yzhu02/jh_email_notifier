@@ -1,0 +1,23 @@
+---- sample 1 ----
+INSERT INTO tq_notification (
+  name,
+  ref_id,
+  alt_ref_id
+) VALUES (
+  'SHIPMENT_ON_WAY',
+  '1000000000002102',	-- read from salshiporder.salshipicode
+  '13JH28086'			-- read from salshiporder.salshipcode
+)
+
+---- sample 2 ----
+INSERT INTO tq_notification (
+  name,
+  ref_id,
+  alt_ref_id
+)
+SELECT 
+  'SHIPMENT_ON_WAY',
+  o.salshipicode,
+  o.salshipcode
+FROM salshiporder o
+WHERE o.salshipicode=?	-- on the context ship order

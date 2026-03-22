@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Sale Order Confirmed</title>
+</head>
+<body style="font-family: verdana,geneva,sans-serif; font-size: 10.5pt; color: #003333;">
+
+<table border="0" cellpadding="2" cellspacing="0" style="width: 700px; font-size: 10.5pt;">
+
+<tr>
+	<td style="width: 60%; text-align: left; vertical-align: top;">
+		<span style="color:#cc3300;font-size: 12pt; font-style:italic">
+		Your Order Received!
+		<p style="height:10px; margin-bottom:0; margin-top:0; padding:0">&nbsp;</p>
+		Order No.: {{outOrderCode}}
+		</span>
+	</td>
+	<td style="width: 10%; text-align: left; vertical-align: top;">
+	</td>
+	<td style="width: 30%; text-align: right; vertical-align: top;">
+		<span><img src="{{exmekLogoUrl}}" alt="Exmek Logo"></span>
+	</td>
+</tr>
+
+<tr>
+	<td colspan="3">
+		<p style="height:10px; margin-bottom:0; margin-top:0; padding:0">&nbsp;</p>
+		Order Details:<br />
+		<table border="1" bordercolor="#808080" cellpadding="2" cellspacing="0" style="width: 696px; font-family: verdana,geneva,sans-serif; font-size: 9pt; border-collapse:collapse;">
+			<thead>
+			<tr>
+				<!-- 0: bgcolor="#F0F8FF" -->
+				<!-- 1: bgcolor="#FFFFE0" -->
+				<th bgcolor="#FFFFE0" scope="col" style="width: 15%; text-align: left; vertical-align: top;">Part Number</th>
+				<th bgcolor="#FFFFE0" scope="col" style="width: 39%; text-align: left; vertical-align: top;">Description</th>
+				<th bgcolor="#FFFFE0" scope="col" style="width: 6%; text-align: left; vertical-align: top;">Ver</th>
+				<th bgcolor="#FFFFE0" scope="col" style="width: 14%; text-align: left; vertical-align: top;">Qty</th>
+				<th bgcolor="#FFFFE0" scope="col" style="width: 14%; text-align: left; vertical-align: top;">U/P</th>
+				<th bgcolor="#FFFFE0" scope="col" style="width: 12%; text-align: left; vertical-align: top;">Due</th>
+			</tr>
+			</thead>
+
+			<tbody>
+			{{#each orderLines}}
+			<tr>
+				{{!-- cellAltProp this @index 0 "bgcolor" "#F0F8FF" "#FFFFE0" --}}
+				{{!-- cellAltProp this @index 1 "bgcolor" "#F0F8FF" "#FFFFE0" --}}
+				<td style="width: 15%; text-align: left; vertical-align: top;">{{partNo}} {{diffCustPartNo}}</td>
+				<td style="width: 39%; text-align: left; vertical-align: top;">{{description}}</td>
+				<td style="width: 6%; text-align: left; vertical-align: top;">{{version}}</td>
+				<td style="width: 14%; text-align: left; vertical-align: top;">{{quantity}}</td>
+				<td style="width: 14%; text-align: left; vertical-align: top;">{{../currencyCode}} {{unitPrice}}</td>
+				<td style="width: 12%; text-align: left; vertical-align: top;">{{dueDate}}</td>
+			</tr>
+			{{/each}}
+			</tbody>
+		</table>
+	</td>
+</tr>
+
+<tr>
+	<td colspan="3">
+		<p style="height:20px; margin-bottom:0; margin-top:0; padding:0">&nbsp;</p>
+		Ship To: {{customer.address}}
+		<p style="height:10px; margin-bottom:0; margin-top:0; padding:0">&nbsp;</p>
+		Payment term: {{paymentModeName}}&nbsp;{{paymentDays}}days&nbsp;against&nbsp;B/L
+	</td>
+</tr>
+
+<tr>
+	<td colspan="3">
+		<hr />
+		<p style="height:10px; margin-bottom:0; margin-top:0; padding:0">&nbsp;</p>
+		<div>Questions on the above orders, delivery, payment etc? {{salesRepre.name}} (<a href="mailto:{{salesRepre.email}}">{{salesRepre.email}}</a>)</div>
+	</td>
+</tr>
+
+
+<tr>
+	<td colspan="3">
+	<!-- Relevant Products here -->
+	<p>&nbsp;</p>
+	</td>
+</tr>
+
+<tr>
+	<td colspan="3">
+	<p style="font-size: 7.5pt; color: #999999;">
+	PS: This is an automatic notification-only email from program, please don't respond to it. 
+	Please note that this order acknowledgement email simply means that your order request has been received and processed;
+	it does not mean that your order has been accepted, shipped, is ready for pickup, or that the price or delivery time has been confirmed.
+	<br />
+	<br />
+	Wuxi Junhong Automation Technology Co.,Ltd.
+	<br />
+	Add:28-94 HuiBei Road, Photeelectric New Materials Science Park, Wuxi, 214000, China.
+	<br />
+	Visit us again at <a href="http://www.exmek.com">www.exmek.com</a>
+	<br />
+	</p>
+	</td>
+</tr>
+
+</table>
+
+</body>
+</html>

@@ -1,0 +1,5 @@
+﻿（1）启动JH_EMN程序
+打开命令行，进入%JH_EMN_HOME%\bin目录，运行emnStart。
+
+（2）停止JH_EMN程序
+在JH_EMN运行命令行同时按CTRL+C

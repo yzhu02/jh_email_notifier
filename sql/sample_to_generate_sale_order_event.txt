@@ -1,0 +1,23 @@
+---- sample 1 ----
+INSERT INTO tq_notification (
+  name,
+  ref_id,
+  alt_ref_id
+) VALUES (
+  'SALE_ORDER',
+  '1000000000007476',	-- read from salorder.salordicode
+  '16EX55261'			-- read from salorder.salordcode
+)
+
+---- sample 2 ----
+INSERT INTO tq_notification (
+  name,
+  ref_id,
+  alt_ref_id
+)
+SELECT 
+  'SALE_ORDER',
+  o.salordicode,
+  o.salordcode
+FROM salorder o
+WHERE o.salordicode=?	-- on the context sale order

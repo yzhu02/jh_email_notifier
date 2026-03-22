@@ -1,0 +1,24 @@
+﻿（一）安装Java运行环境（如果尚未安装）
+1.1 浏览器打开http://www.oracle.com/technetwork/java/javase/downloads/index.html页面，选择JRE Download，然后根据目标操作系统选择对应的安装程序。
+1.2 下载完成后根据提示安装JRE。
+1.3 设置系统环境变量JAVA_HOME指定到JRE目标位置的根路径，比如C:\Program Files\Java\jre1.8.0_77
+1.4 将%JAVA_HOME%\bin路径加入到系统环境变量PATH路径中。
+1.5 检查是否安装成功，打开命令行键入java -version，如果显示“java version 1.8.x”则表示Java运行环境安装成功。
+
+（二）安装邮件通知自动服务程序(以下以JH_EMN简称)
+2.1 下载或其他方式获得jh-emn-xx_xx_xx.zip安装包。
+2.2 解压缩安装包到某一目录，比如C:\programs\jh-emn-xx_xx_xx
+2.3 （建议但非必须）设置系统环境变量JH_EMN_HOME指定到上一步骤的目标根路径，比如C:\programs\jh-emn-xx_xx_xx
+
+（三）数据库连接设置
+3.1 打开%JH_EMN_HOME%\conf目录下的db.properties文件，设置正确数据库连接选项并保存。
+
+（四）Email连接设置
+4.1 打开%JH_EMN_HOME%\conf目录下的email.properties文件，根据其中内置注释说明设置正确相应选项并保存。
+
+（五）检查环境及配置是否正常。
+5.1 打开命令行，进入C:\programs\jh-emn-xx_xx_xx\bin目录，运行emnCheck，如果显示"Health check for DB connecton and email session looks good." 则表示一切就绪，则可进入下一步。
+
+（六）在JHERP数据库中创建事件队列表。
+6.1 连接JHERP数据库，执行%JH_EMN_HOME%\sql目录下的create_tq_notification.sql脚本。
+
